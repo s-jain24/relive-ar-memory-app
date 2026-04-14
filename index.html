@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Relive — AR Memories</title>
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+<body>
+
+  <!-- Two scenes: MindAR reads imageTargetSrc only once at init — cannot swap .mind at runtime. -->
+  <a-scene
+    id="ar-scene-sf"
+    class="ar-trip-scene is-active"
+    mindar-image="imageTargetSrc: assets/targets/SFPostcard.mind; autoStart: false; uiScanning: no; uiLoading: no;"
+    color-space="sRGB"
+    renderer="colorManagement: true; physicallyCorrectLights: true"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false"
+    loading-screen="enabled: false"
+  >
+    <a-camera
+      position="0 0 0"
+      look-controls="enabled: false"
+    ></a-camera>
+    <a-entity id="ar-target-sf" mindar-image-target="targetIndex: 0">
+      <!-- SF3D content injected by app.js -->
+    </a-entity>
+  </a-scene>
+
+  <a-scene
+    id="ar-scene-nyc"
+    class="ar-trip-scene"
+    mindar-image="imageTargetSrc: assets/targets/NYC.mind; autoStart: false; uiScanning: no; uiLoading: no;"
+    color-space="sRGB"
+    renderer="colorManagement: true; physicallyCorrectLights: true"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false"
+    loading-screen="enabled: false"
+  >
+    <a-camera
+      position="0 0 0"
+      look-controls="enabled: false"
+    ></a-camera>
+    <a-entity id="ar-target-nyc" mindar-image-target="targetIndex: 0">
+      <!-- NYC 3D content injected by app.js -->
+    </a-entity>
+  </a-scene>
+
+  <!-- ========== UI OVERLAYS ========== -->
+
+  <!-- Welcome Screen -->
+  <div id="welcome-screen" class="screen visible">
+    <div class="welcome-bg"></div>
+    <div class="welcome-content">
+      <div class="welcome-top">
+        <h1 class="app-title">Relive</h1>
+        <p class="app-tagline">your travel memories</p>
+      </div>
+
+      <div class="postcard-collage">
+        <div class="postcard-item" style="top:27%;left:17%;width:18vw;height:29vw">
+          <img src="assets/onboarding/postcard-sf.png" alt="">
+          <span class="postcard-label" style="bottom:-16px;left:0">San Francisco</span>
+        </div>
+        <div class="postcard-item" style="top:32%;left:5%;width:13vw;height:19vw;transform:rotate(-9deg)">
+          <img src="assets/onboarding/postcard-small.png" alt="">
+        </div>
+        <div class="postcard-item" style="top:27%;right:10%;width:18vw;height:29vw">
+          <img src="assets/onboarding/postcard-amsterdam3.png" alt="">
+          <span class="postcard-label" style="top:-16px;right:0">Amsterdam</span>
+        </div>
+        <div class="postcard-item" style="top:36%;right:3%;width:15vw;height:22vw;transform:rotate(8deg)">
+          <img src="assets/onboarding/postcard-amsterdam1.png" alt="">
+        </div>
+        <div class="postcard-item" style="top:33%;right:24%;width:10vw;height:17vw;transform:rotate(-15deg)">
+          <img src="assets/onboarding/postcard-amsterdam2.png" alt="">
+          <span class="postcard-badge" style="bottom:-10px;right:-10px">34°C</span>
+        </div>
+        <div class="postcard-item" style="top:51%;left:18%;width:20vw;height:32vw">
+          <img src="assets/onboarding/postcard-bahamas.png" alt="">
+          <span class="postcard-label" style="bottom:-16px;left:-6px">Bahamas</span>
+        </div>
+        <div class="postcard-item" style="top:55%;right:8%;width:21vw;height:34vw">
+          <img src="assets/onboarding/postcard-nyc2.png" alt="">
+          <span class="postcard-label" style="top:-16px;left:0">NYC</span>
+        </div>
+        <div class="postcard-item" style="top:56%;right:26%;width:11vw;height:20vw;transform:rotate(-11deg)">
+          <img src="assets/onboarding/postcard-nyc1.png" alt="">
+        </div>
+      </div>
+
+      <div class="welcome-bottom">
+        <p class="welcome-desc">Scan a postcard to relive your travel memories in Augmented Reality</p>
+        <button id="btn-choose-trip" class="btn-primary">
+          Get started
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trip selection (after welcome) -->
+  <div id="trip-select-screen" class="screen">
+    <div class="welcome-bg"></div>
+    <button id="btn-back-trip-select" class="btn-back" aria-label="Go back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </button>
+    <div class="trip-select-inner">
+      <p class="trip-select-eyebrow">Relive</p>
+      <h2 class="trip-select-heading">Which trip do you want<br>to revisit?</h2>
+      <p class="trip-select-lede">Pick a city then scan that postcard to unlock the memories.</p>
+      <div id="trip-cards" class="trip-cards" role="list"></div>
+    </div>
+  </div>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="screen">
+    <div class="loading-content">
+      <div class="loading-spinner"></div>
+      <p class="loading-text">Starting camera...</p>
+    </div>
+  </div>
+
+  <!-- Scan Overlay -->
+  <div id="scan-screen" class="screen">
+    <button id="btn-back-scan" class="btn-back" aria-label="Go back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </button>
+    <div class="scan-content">
+      <div class="scan-frame">
+        <div class="scan-corner tl"></div>
+        <div class="scan-corner tr"></div>
+        <div class="scan-corner bl"></div>
+        <div class="scan-corner br"></div>
+        <div class="scan-line"></div>
+      </div>
+      <p class="scan-hint" id="scan-hint">Point your camera at the postcard</p>
+    </div>
+  </div>
+
+  <!-- AR Guidance Toast -->
+  <div id="ar-guidance" class="guidance-toast">
+    <div class="guidance-content">
+      <img src="assets/onboarding/tap-icon.svg" class="guidance-icon" alt="">
+      <p class="guidance-text">Tap the objects to view<br>memories shared by friends</p>
+    </div>
+  </div>
+
+  <!-- AR HUD (visible when postcard is tracked) -->
+  <div id="ar-hud" class="screen">
+    <div class="hud-top">
+      <button id="btn-back-ar" class="btn-back" aria-label="Go back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <div class="hud-badge">
+        <span class="badge-dot"></span>
+        <span id="hud-city">San Francisco</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- View All Memories — only while marker is tracked (AR HUD visible); hidden on scan / gallery -->
+  <button id="btn-view-all" class="btn-view-all">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    View All Memories
+  </button>
+
+  <!-- Contributor Memory Card -->
+  <div id="contributor-card">
+    <div class="contributor-panel">
+      <button id="btn-close-contributor" class="contributor-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="contributor-avatar-wrap">
+        <img class="contributor-avatar" id="contributor-avatar" src="" alt="">
+      </div>
+      <p class="contributor-name" id="contributor-name">Sofia added this memory!</p>
+      <div class="contributor-photos" id="contributor-photos">
+        <!-- Populated by JS -->
+      </div>
+      <p class="contributor-text" id="contributor-text">From Pier 39 to the Golden Gate Bridge, cannot forget the fun moments here!!!</p>
+    </div>
+  </div>
+
+  <!-- Photo Wall (revealed by panning camera right) -->
+  <div id="photo-wall" class="photo-wall">
+    <button id="btn-close-wall" class="btn-close-wall" aria-label="Close gallery">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="photo-wall-atmosphere">
+      <div class="mist mist-1"></div>
+      <div class="mist mist-2"></div>
+      <div class="mist mist-3"></div>
+      <div class="wind-streak wind-1"></div>
+      <div class="wind-streak wind-2"></div>
+      <div class="wind-streak wind-3"></div>
+      <div class="wind-streak wind-4"></div>
+    </div>
+    <div class="photo-wall-card">
+      <div class="photo-wall-grid" id="photo-wall-grid">
+        <!-- Populated by JS from tripPhotos -->
+      </div>
+    </div>
+    <button id="btn-share-wall" class="btn-share-wall">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+      Share a memory!
+    </button>
+  </div>
+
+  <!-- Share Modal (layout matches Figma “Send Memory”) -->
+  <div id="share-modal" class="screen">
+    <div class="share-backdrop"></div>
+    <div class="share-sheet">
+      <div class="share-handle-bar"><div class="share-handle"></div></div>
+      <div class="share-header">
+        <h2>Send Memory</h2>
+        <button id="btn-close-share" class="btn-close-share" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="share-body">
+        <div class="share-hero-frame">
+          <div class="share-hero-inner">
+            <img id="share-hero-img" class="share-hero-img" src="" alt="">
+          </div>
+        </div>
+        <p class="share-memory-caption" id="share-memory-caption">do you remember this?</p>
+      </div>
+
+      <button type="button" id="btn-share" class="btn-share">
+        <span class="btn-share-label">Share with a friend</span>
+        <svg class="btn-share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="app.js?v=8"></script>
+</body>
+</html>

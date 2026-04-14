@@ -1,0 +1,154 @@
+{
+  "postcards": [
+    {
+      "id": "sf-golden-gate",
+      "city": "San Francisco",
+      "tripDate": "June 2024",
+      "selectorCover": "assets/targets/SFPostcard.jpg",
+      "targetFile": "assets/targets/SFPostcard.mind",
+      "targetImage": "assets/targets/SFPostcard.jpg",
+      "elements": [
+        {
+          "id": "golden-gate",
+          "label": "Golden Gate Bridge",
+          "type": "gltf",
+          "modelSrc": "assets/models/golden_gate_bridge.glb",
+          "position": "0 -0.15 0.15",
+          "scale": "0.00025 0.00025 0.00025",
+          "rotation": "0 0 0",
+          "pulseColor": "#E74C3C",
+          "tapHintY": 0.15,
+          "contributor": {
+            "name": "Sofia",
+            "initial": "S",
+            "avatarColor": "#E74C3C",
+            "avatarSrc": "assets/avatars/sofia.png",
+            "caption": "Sofia added this memory!",
+            "text": "From Pier 39 to the Golden Gate Bridge, cannot forget the fun moments here!!!",
+            "date": "June 14, 2024",
+            "photos": [
+              "assets/photos/SF/sf-pier39.jpeg",
+              "assets/photos/SF/sf-bridge-friends.png"
+            ]
+          }
+        },
+        {
+          "id": "sun",
+          "label": "California Sun",
+          "type": "gltf",
+          "modelSrc": "assets/models/Sun.glb",
+          "position": "-0.28 0.52 0.08",
+          "scale": "0.05 0.05 0.05",
+          "rotation": "0 0 0",
+          "pulseColor": "#F39C12",
+          "tapHintY": 0.12,
+          "contributor": {
+            "name": "Priya",
+            "initial": "P",
+            "avatarColor": "#F39C12",
+            "avatarSrc": "assets/avatars/priya.png",
+            "caption": "Priya added this memory!",
+            "text": "Golden hour in California hits different. Every evening felt like a scene from a movie.",
+            "date": "June 16, 2024",
+            "photos": [
+              "assets/photos/SF/sf-sunset.jpeg",
+              "assets/photos/SF/sf-golden-gate.jpeg"
+            ]
+          }
+        }
+      ],
+      "tripPhotos": [
+        { "src": "assets/photos/SF/sf-golden-gate.jpeg", "type": "photo", "caption": "Golden Gate Bridge" },
+        { "src": "assets/photos/SF/sf-video-1.mov", "type": "video", "caption": "Pier 39 vibes" },
+        { "src": "assets/photos/SF/sf-pier39.jpeg", "type": "photo", "caption": "Pier 39 postcards" },
+        { "src": "assets/photos/SF/sf-sunset.jpeg", "type": "photo", "caption": "California sunset" },
+        { "src": "assets/photos/SF/sf-view.jpeg", "type": "photo", "caption": "SF views" },
+        { "src": "assets/photos/SF/sf-video-2.mov", "type": "video", "caption": "Walking the bridge" },
+        { "src": "assets/photos/SF/sf-bridge-friends.png", "type": "photo", "caption": "Bridge walk with friends" },
+        { "src": "assets/photos/SF/sf-trip-cover.jpeg", "type": "photo", "caption": "Trip to SF" }
+      ],
+      "song": {
+        "title": "Golden",
+        "artist": "Harry Styles",
+        "albumColor": "#d4a574"
+      }
+    },
+    {
+      "id": "nyc-skyline",
+      "city": "New York",
+      "tripDate": "December 2024",
+      "selectorCover": "assets/targets/NYC.jpg",
+      "targetFile": "assets/targets/NYC.mind",
+      "targetImage": "assets/targets/NYC.jpg",
+      "elements": [
+        {
+          "id": "chrysler-building",
+          "label": "Chrysler Building",
+          "type": "gltf",
+          "modelSrc": "assets/models/chrysler_building.glb",
+          "position": "0.17 -0.16 0.10",
+          "scale": "0.013 0.013 0.013",
+          "rotation": "0 12 0",
+          "pulseColor": "#9B59B6",
+          "tapHintY": 0.12,
+          "contributor": {
+            "name": "Morgan",
+            "initial": "M",
+            "avatarColor": "#9B59B6",
+            "avatarSrc": "assets/avatars/maya.png",
+            "caption": "Morgan added this memory!",
+            "text": "That skyline never gets old — especially golden hour over Midtown.",
+            "date": "December 9, 2024",
+            "photos": [
+              "assets/photos/NYC/IMG_5477.HEIC",
+              "assets/photos/NYC/IMG_4194.HEIC"
+            ]
+          }
+        },
+        {
+          "id": "nyc-taxi",
+          "label": "Yellow cab",
+          "type": "gltf",
+          "modelSrc": "assets/models/Taxi.glb",
+          "position": "0.05 -0.56 0.15",
+          "scale": "0.29 0.29 0.29",
+          "rotation": "0 -28 0",
+          "pulseColor": "#E67E22",
+          "tapHintY": 0.1,
+          "contributor": {
+            "name": "Jordan",
+            "initial": "J",
+            "avatarColor": "#E67E22",
+            "avatarSrc": "assets/avatars/jordan.png",
+            "caption": "Jordan added this memory!",
+            "text": "We walked until our feet hurt and still didn't want the night to end.",
+            "date": "December 10, 2024",
+            "photos": [
+              "assets/photos/NYC/IMG_6572.HEIC",
+              "assets/photos/NYC/IMG_3841.MOV"
+            ]
+          }
+        }
+      ],
+      "tripPhotos": [
+        { "src": "assets/photos/NYC/IMG_5631.PNG", "type": "photo", "caption": "NYC moment" },
+        { "src": "assets/photos/NYC/IMG_3832.mov", "type": "video", "caption": "City clip" },
+        { "src": "assets/photos/NYC/IMG_3841.MOV", "type": "video", "caption": "On the move" },
+        { "src": "assets/photos/NYC/IMG_4946.MOV", "type": "video", "caption": "Night energy" },
+        { "src": "assets/photos/NYC/IMG_0282.HEIC", "type": "photo", "caption": "Streets" },
+        { "src": "assets/photos/NYC/IMG_3725.HEIC", "type": "photo", "caption": "Memories" },
+        { "src": "assets/photos/NYC/IMG_4194.HEIC", "type": "photo", "caption": "Exploring" },
+        { "src": "assets/photos/NYC/IMG_4321.HEIC", "type": "photo", "caption": "Views" },
+        { "src": "assets/photos/NYC/IMG_5477.HEIC", "type": "photo", "caption": "Midtown" },
+        { "src": "assets/photos/NYC/IMG_5652.HEIC", "type": "photo", "caption": "Uptown" },
+        { "src": "assets/photos/NYC/IMG_6452.HEIC", "type": "photo", "caption": "Downtown" },
+        { "src": "assets/photos/NYC/IMG_6572.HEIC", "type": "photo", "caption": "Trip highlight" }
+      ],
+      "song": {
+        "title": "Empire State of Mind",
+        "artist": "Jay-Z & Alicia Keys",
+        "albumColor": "#2C3E50"
+      }
+    }
+  ]
+}

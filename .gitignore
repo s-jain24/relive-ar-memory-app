@@ -1,0 +1,9 @@
+# Local Netlify folder
+.netlify
+
+# macOS
+.DS_Store
+
+# Editor / env (optional)
+.env
+.env.local

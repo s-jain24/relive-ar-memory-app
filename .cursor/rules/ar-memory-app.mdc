@@ -1,0 +1,54 @@
+---
+description: AR Memory App - project architecture, stack, conventions, and key decisions
+alwaysApply: true
+---
+
+# AR Memory App (Relive) - Project Context
+
+## Stack
+- **A-Frame v1.5.0** + **MindAR.js v1.2.5** (image-target tracking) via CDN
+- Plain HTML/CSS/JS, no build tools
+- Google Fonts: Instrument Serif (italic title), Inter (body)
+
+## Folder Structure
+```
+index.html          # Single-page app, A-Frame scene + HTML overlays
+style.css           # All styles, mobile-first
+app.js              # Screen state machine, A-Frame components, AR lifecycle
+data/postcards.json # Postcard data, memories, gallery (single source of truth)
+assets/targets/     # .mind compiled targets + source .jpg
+assets/models/      # GLB 3D models (golden_gate_bridge.glb, Sun.glb)
+assets/onboarding/  # Welcome screen postcard images from Figma
+```
+
+## Key Architecture Decisions
+- `postcards.json` drives all content. Adding a new postcard = new JSON entry + .mind file + assets
+- 3D elements are dynamically created from JSON in `createARElements()`
+- Screen transitions use a `.screen` / `.visible` CSS class toggle system
+- A-Frame `<a-scene>` is always in the DOM with `autoStart: false`; MindAR starts/stops via `arSystem.start()` / `arSystem.stop()`
+- MindAR's built-in UI is disabled (`uiScanning: no; uiLoading: no`) -- custom overlays are used
+
+## AR Scene Architecture
+- Models are inside `<a-entity mindar-image-target>` so they anchor to the postcard
+- Custom A-Frame components: `memory-trigger`, `emerge-effect`, `pulse-ring`, `memory-3d`, `look-at-camera`, `float-particles`
+- Memory reveals are 3D floating text cards in AR space (not HTML overlays) for spatial feel
+- Pulsing glow rings beneath models indicate interactivity
+- Ambient particles float upward from the postcard surface
+- HTML info buttons in HUD serve as reliable tap fallback for triggering 3D memory cards
+
+## Postcard: San Francisco
+- Target: `assets/targets/SFPostcard.mind` (compiled from SFPostcard.jpg)
+- Elements: Golden Gate Bridge (scale 0.0002, position 0 -0.15 0.15), California Sun (scale 0.05, position -0.28 0.52 0.08)
+- Bridge model is very large natively -- needs ~0.0002 scale
+- Sun model is small -- 0.05 scale works
+
+## Deployment
+- Deploy via Netlify drag-and-drop for HTTPS (required for mobile camera)
+- For local dev: `python3 -m http.server` + ngrok for HTTPS tunneling to phone
+- Classmates test by opening shared link on phone and scanning printed postcard
+
+## Design
+- Welcome screen designed in Figma, pulled via Figma MCP
+- Color palette: blue gradient (#0a66a5 to #98a7b2), white text
+- AR HUD is minimal/transparent -- camera-first experience
+- Gallery is a bottom sheet with gradient placeholder cards
